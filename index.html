@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoTrace — AI Carbon Footprint Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── NAV ─────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-dot"></span>EcoTrace</a>
+    <ul class="nav-links">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="pages/dashboard.html">Dashboard</a></li>
+      <li><a href="pages/about.html">About</a></li>
+    </ul>
+    <a href="pages/dashboard.html" class="nav-cta">Open Dashboard →</a>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#problem">Problem</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#features">Features</a>
+    <a href="pages/dashboard.html">Dashboard</a>
+    <a href="pages/about.html">About</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="pulse-dot"></span>WAD Project — AI-Powered Green Tech</div>
+    <h1>Know your<br><span class="accent">carbon impact.</span><br><span class="outline-text">Change the world.</span></h1>
+    <p class="hero-sub">An AI-driven platform that calculates your personal carbon footprint in real time and delivers intelligent recommendations to reduce your environmental impact.</p>
+    <div class="hero-btns">
+      <a href="#calculator" class="btn-primary">Calculate My Footprint ↓</a>
+      <a href="pages/about.html" class="btn-ghost">View Project Details</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-num">37.4B</div><div class="h-lbl">tonnes CO₂/yr globally</div></div>
+      <div class="h-divider"></div>
+      <div class="h-stat"><div class="h-num">72%</div><div class="h-lbl">linked to individuals</div></div>
+      <div class="h-divider"></div>
+      <div class="h-stat"><div class="h-num">30%</div><div class="h-lbl">reducible with awareness</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ───────────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="t-item">Global CO₂ <strong>37.4B tonnes/yr</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Avg Indian Footprint <strong>1.9 tonnes/yr</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Paris Target <strong>1.5°C Max Warming</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Trees to offset 1 tonne <strong>~50 trees</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Transport share <strong>16% of emissions</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Food systems <strong>26% of global CO₂</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Global CO₂ <strong>37.4B tonnes/yr</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Avg Indian Footprint <strong>1.9 tonnes/yr</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Paris Target <strong>1.5°C Max Warming</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Trees to offset 1 tonne <strong>~50 trees</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Transport share <strong>16% of emissions</strong></span><span class="t-sep">·</span>
+    <span class="t-item">Food systems <strong>26% of global CO₂</strong></span><span class="t-sep">·</span>
+  </div>
+</div>
+
+<!-- ── PROBLEM ──────────────────────────────────────────────── -->
+<section class="section" id="problem">
+  <div class="section-tag reveal">01 — Problem Statement</div>
+  <h2 class="reveal">Why the <span class="a">climate crisis</span><br>starts at home</h2>
+  <p class="section-desc reveal">Individual behaviour drives 72% of global emissions — yet individuals remain the least-equipped to act on it.</p>
+  <div class="prob-layout">
+    <div class="prob-card reveal"><div class="prob-num">01</div><h3>Invisible Emissions</h3><p>From your morning commute to the food on your plate, carbon is generated invisibly — no tracking, no awareness, no feedback loop.</p></div>
+    <div class="prob-card reveal"><div class="prob-num">02</div><h3>No Personalised Data</h3><p>Existing tools are generic. Nobody gives you a number that says "your lifestyle produces X kg CO₂ per month" — until now.</p></div>
+    <div class="prob-card reveal"><div class="prob-num">03</div><h3>Missing AI Guidance</h3><p>Current tools lack intelligent engines that adapt recommendations to your actual behaviour patterns and location.</p></div>
+    <div class="prob-card reveal"><div class="prob-num">04</div><h3>Zero Behavioural Change</h3><p>Without awareness and a clear measurable path forward, individuals remain passive — resulting in no reduction at the personal level.</p></div>
+  </div>
+</section>
+
+<!-- ── CALCULATOR ────────────────────────────────────────────── -->
+<section class="section" id="calculator">
+  <div class="section-tag reveal">02 — Live Tool</div>
+  <h2 class="reveal">Calculate your <span class="a">real emissions</span></h2>
+  <p class="section-desc reveal">Fill all four tabs — Transport, Food, Energy and Shopping. Results update live as you type.</p>
+
+  <div class="calc-wrapper reveal">
+    <div class="calc-header">
+      <div class="calc-title">🧮 Carbon Footprint Calculator</div>
+      <div class="live-badge"><span class="pulse-dot"></span>Live Analysis</div>
+    </div>
+
+    <!-- Progress bar across tabs -->
+    <div class="calc-progress">
+      <div class="cp-step active" data-step="0">🚗 Transport</div>
+      <div class="cp-line"></div>
+      <div class="cp-step" data-step="1">🍽️ Food</div>
+      <div class="cp-line"></div>
+      <div class="cp-step" data-step="2">⚡ Energy</div>
+      <div class="cp-line"></div>
+      <div class="cp-step" data-step="3">🛒 Shopping</div>
+    </div>
+
+    <!-- ── TAB: TRANSPORT ── -->
+    <div class="calc-panel active" id="panel-0">
+      <div class="panel-intro">Enter your typical monthly travel habits below.</div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Primary Vehicle</label>
+          <select id="vehicleType">
+            <option value="none">No personal vehicle</option>
+            <option value="petrol" selected>Petrol / Gasoline Car</option>
+            <option value="diesel">Diesel Car</option>
+            <option value="electric">Electric Car</option>
+            <option value="motorcycle">Motorcycle / Scooter</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Km driven per month <span class="unit-hint">km</span></label>
+          <input type="number" id="kmPerMonth" value="500" min="0" max="5000" placeholder="e.g. 500"/>
+        </div>
+        <div class="input-group">
+          <label>Flights taken per year</label>
+          <select id="flightsPerYear">
+            <option value="none">None — I don't fly</option>
+            <option value="1-2short">1–2 short-haul flights</option>
+            <option value="3-5domestic" selected>3–5 domestic flights</option>
+            <option value="1-2intl">1–2 international flights</option>
+            <option value="3+intl">3+ international flights</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Public transport hrs/month <span class="unit-hint">hrs</span></label>
+          <input type="number" id="publicHours" value="10" min="0" max="200" placeholder="e.g. 10"/>
+        </div>
+      </div>
+      <div class="panel-nav"><button class="btn-next" onclick="nextStep(1)">Next: Food →</button></div>
+    </div>
+
+    <!-- ── TAB: FOOD ── -->
+    <div class="calc-panel" id="panel-1">
+      <div class="panel-intro">Your diet is often the second-largest source of personal emissions.</div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Diet Type</label>
+          <select id="dietType">
+            <option value="vegan">Vegan</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="mixed" selected>Mixed / Omnivore</option>
+            <option value="highMeat">High Meat (daily)</option>
+            <option value="highBeef">High Beef consumption</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Food waste level</label>
+          <select id="wasteLevel">
+            <option value="low">Low — minimal waste</option>
+            <option value="average" selected>Average waste</option>
+            <option value="high">High — lots of waste</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Local / Seasonal produce</label>
+          <select id="localFood">
+            <option value="mostly">Mostly local (50%+)</option>
+            <option value="sometimes" selected>Sometimes local</option>
+            <option value="rarely">Rarely / never local</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Restaurant / takeaway meals per week <span class="unit-hint">meals</span></label>
+          <input type="number" id="diningPerWeek" value="3" min="0" max="21" placeholder="e.g. 3"/>
+        </div>
+      </div>
+      <div class="panel-nav">
+        <button class="btn-back" onclick="nextStep(0)">← Transport</button>
+        <button class="btn-next" onclick="nextStep(2)">Next: Energy →</button>
+      </div>
+    </div>
+
+    <!-- ── TAB: ENERGY ── -->
+    <div class="calc-panel" id="panel-2">
+      <div class="panel-intro">Home energy use accounts for a significant share of most household footprints.</div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Monthly electricity usage <span class="unit-hint">kWh</span></label>
+          <input type="number" id="kwhPerMonth" value="250" min="0" max="3000" placeholder="e.g. 250"/>
+        </div>
+        <div class="input-group">
+          <label>Electricity source</label>
+          <select id="energySource">
+            <option value="coal">State grid (coal-heavy)</option>
+            <option value="mixed" selected>Mixed grid (standard)</option>
+            <option value="partial">Partial renewables</option>
+            <option value="solar">Solar / 100% renewable</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Cooking / heating fuel</label>
+          <select id="heatingFuel">
+            <option value="none">None / Not applicable</option>
+            <option value="lpg" selected>LPG / Gas cylinder</option>
+            <option value="gas">Piped natural gas</option>
+            <option value="diesel">Diesel / Kerosene</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Home / flat size <span class="unit-hint">sq ft</span></label>
+          <input type="number" id="homeSizeSqft" value="800" min="0" max="10000" placeholder="e.g. 800"/>
+        </div>
+      </div>
+      <div class="panel-nav">
+        <button class="btn-back" onclick="nextStep(1)">← Food</button>
+        <button class="btn-next" onclick="nextStep(3)">Next: Shopping →</button>
+      </div>
+    </div>
+
+    <!-- ── TAB: SHOPPING ── -->
+    <div class="calc-panel" id="panel-3">
+      <div class="panel-intro">Manufactured goods carry large embedded carbon costs from production and shipping.</div>
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Monthly spend on clothing <span class="unit-hint">₹</span></label>
+          <input type="number" id="clothesSpend" value="2000" min="0" max="50000" placeholder="e.g. 2000"/>
+        </div>
+        <div class="input-group">
+          <label>Electronics purchased per year</label>
+          <select id="electronicsYear">
+            <option value="none">None this year</option>
+            <option value="1-2" selected>1–2 items (phone / tablet)</option>
+            <option value="3-5">3–5 items</option>
+            <option value="6+">6+ items</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Online orders per month <span class="unit-hint">orders</span></label>
+          <input type="number" id="onlineOrders" value="5" min="0" max="100" placeholder="e.g. 5"/>
+        </div>
+        <div class="input-group">
+          <label>Second-hand / repair habit</label>
+          <select id="reuseHabit">
+            <option value="often">Often — prefer second-hand</option>
+            <option value="sometimes" selected>Sometimes</option>
+            <option value="rarely">Rarely / never</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel-nav">
+        <button class="btn-back" onclick="nextStep(2)">← Energy</button>
+        <button class="btn-next btn-calc" onclick="runCalc()">📊 Calculate Results</button>
+      </div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div class="calc-results" id="calc-results">
+      <div class="results-top">
+        <div class="results-left">
+          <div class="results-label">Your Monthly Carbon Footprint</div>
+          <div class="results-total-row">
+            <span class="results-num" id="res-total">—</span>
+            <span class="results-unit">kg CO₂e / month</span>
+          </div>
+          <div class="results-annual">Annual: <strong id="res-annual">—</strong> tonnes CO₂e</div>
+          <div class="results-benchmarks">
+            <span class="bench-chip" id="bench-india">vs India Avg</span>
+            <span class="bench-chip bench-world">vs World Avg</span>
+            <span class="bench-chip bench-paris">Paris Target</span>
+          </div>
+        </div>
+        <div class="results-grade-box">
+          <div class="grade-circle" id="res-grade-circle">
+            <span id="res-grade">—</span>
+          </div>
+          <div class="grade-label">Eco Grade</div>
+        </div>
+      </div>
+
+      <!-- Breakdown bars -->
+      <div class="results-breakdown">
+        <div class="breakdown-title">Emission Breakdown</div>
+        <div class="br-row">
+          <div class="br-label"><span>🚗</span> Transport</div>
+          <div class="br-track"><div class="br-fill f-transport" id="bar-transport" style="width:0%"></div></div>
+          <div class="br-val" id="val-transport">— kg</div>
+        </div>
+        <div class="br-row">
+          <div class="br-label"><span>🍽️</span> Food</div>
+          <div class="br-track"><div class="br-fill f-food" id="bar-food" style="width:0%"></div></div>
+          <div class="br-val" id="val-food">— kg</div>
+        </div>
+        <div class="br-row">
+          <div class="br-label"><span>⚡</span> Energy</div>
+          <div class="br-track"><div class="br-fill f-energy" id="bar-energy" style="width:0%"></div></div>
+          <div class="br-val" id="val-energy">— kg</div>
+        </div>
+        <div class="br-row">
+          <div class="br-label"><span>🛒</span> Shopping</div>
+          <div class="br-track"><div class="br-fill f-shopping" id="bar-shopping" style="width:0%"></div></div>
+          <div class="br-val" id="val-shopping">— kg</div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="results-stats-row">
+        <div class="rs-card"><div class="rs-val" id="res-trees">—</div><div class="rs-lbl">Trees to offset/yr</div></div>
+        <div class="rs-card"><div class="rs-val" id="res-vs-india">—</div><div class="rs-lbl">vs India average</div></div>
+        <div class="rs-card"><div class="rs-val" id="res-reduction">—</div><div class="rs-lbl">Possible reduction</div></div>
+        <div class="rs-card"><div class="rs-val" id="res-vs-paris">—</div><div class="rs-lbl">vs Paris target</div></div>
+      </div>
+
+      <!-- AI tip -->
+      <div class="ai-tip-box">
+        <div class="ai-tip-head">⚡ AI Recommendation</div>
+        <p id="res-tip">—</p>
+      </div>
+
+      <div class="results-actions">
+        <a href="pages/dashboard.html" class="btn-primary" id="dashboard-link">View Full Dashboard →</a>
+        <button class="btn-ghost" onclick="resetCalc()">Recalculate ↺</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ──────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="section-tag reveal">03 — Platform Features</div>
+  <h2 class="reveal">Six pillars of <span class="a">eco intelligence</span></h2>
+  <div class="feat-layout">
+    <div class="feat-card reveal"><div class="feat-num">01</div><div class="feat-icon">📊</div><h3>Real-Time Dashboard</h3><p>Interactive Chart.js charts track emissions daily, weekly, and monthly with full category breakdowns and trend analysis.</p></div>
+    <div class="feat-card reveal"><div class="feat-num">02</div><div class="feat-icon">🤖</div><h3>AI Recommendations</h3><p>Rule-based ML engine analyses your profile and delivers ranked, personalized eco-actions adapted to your lifestyle.</p></div>
+    <div class="feat-card reveal"><div class="feat-num">03</div><div class="feat-icon">🎯</div><h3>Goal Roadmaps</h3><p>Set monthly carbon reduction targets. The system builds a step-by-step plan with milestones that adapts as you progress.</p></div>
+    <div class="feat-card reveal"><div class="feat-num">04</div><div class="feat-icon">🏆</div><h3>Benchmark Comparisons</h3><p>Compare your footprint against India average, global average, and the Paris climate agreement target.</p></div>
+    <div class="feat-card reveal"><div class="feat-num">05</div><div class="feat-icon">📈</div><h3>Trend Tracking</h3><p>Visualise how your emissions change over time with animated line charts and progress indicators.</p></div>
+    <div class="feat-card reveal"><div class="feat-num">06</div><div class="feat-icon">💾</div><h3>Local Persistence</h3><p>All your data is stored in the browser's localStorage — no server required, fully private, works offline.</p></div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="section" id="how">
+  <div class="section-tag reveal">04 — System Architecture</div>
+  <h2 class="reveal">How <span class="a">EcoTrace</span> works</h2>
+  <div class="how-layout">
+    <div class="how-connector"></div>
+    <div class="how-step reveal"><div class="step-num">01</div><h3>User Input</h3><p>Log activities — transport, meals, energy consumption and purchases across four detailed input tabs.</p></div>
+    <div class="how-step reveal"><div class="step-num">02</div><h3>Emission Mapping</h3><p>Engine maps activities to verified CO₂ factors from IPCC, GHG Protocol and CEA India databases.</p></div>
+    <div class="how-step reveal"><div class="step-num">03</div><h3>AI Analysis</h3><p>Recommendation engine ranks your categories by impact and generates specific, actionable reduction strategies.</p></div>
+    <div class="how-step reveal"><div class="step-num">04</div><h3>Visual Output</h3><p>Interactive dashboard renders breakdown charts, trend lines, eco-grade and benchmarks with full Chart.js animations.</p></div>
+  </div>
+</section>
+
+<!-- ── TECH STACK ────────────────────────────────────────────── -->
+<section class="section" id="tech">
+  <div class="section-tag reveal">05 — Technology Stack</div>
+  <h2 class="reveal">Built with <span class="a">modern web tech</span></h2>
+  <div class="tech-layout">
+    <div class="tech-card reveal"><div class="t-badge tb-green">Frontend</div><div><h3>HTML5 + CSS3 + Vanilla JS</h3><p>Semantic markup, CSS custom properties, Grid/Flexbox layout, ES6+ JavaScript — zero framework dependency.</p></div></div>
+    <div class="tech-card reveal"><div class="t-badge tb-teal">Charts</div><div><h3>Chart.js v4 (CDN)</h3><p>Line, donut, bar and horizontal bar charts with animations, tooltips and responsive behaviour.</p></div></div>
+    <div class="tech-card reveal"><div class="t-badge tb-amber">AI Engine</div><div><h3>Rule-Based Recommendation System</h3><p>Weighted emission-factor scoring with IPCC/GHG data. Contextual tip generator ranked by impact category.</p></div></div>
+    <div class="tech-card reveal"><div class="t-badge tb-coral">Storage</div><div><h3>Browser localStorage API</h3><p>Persistent data across sessions with no server required. Calculator saves to dashboard automatically.</p></div></div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<div class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <div class="section-tag reveal" style="justify-content:center">Ready to Act?</div>
+    <h2 class="reveal">One calculation.<br><span class="a">Infinite impact.</span></h2>
+    <p class="reveal">Take the first data-driven step toward a measurably sustainable lifestyle.</p>
+    <a href="#calculator" class="btn-primary reveal">▶ &nbsp;Calculate My Footprint</a>
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:.75rem"><span class="logo-dot"></span>EcoTrace</div>
+      <p>AI-Based Carbon Footprint Tracker &<br>Eco-Sustainability Recommendation System</p>
+      <p class="footer-sub">WAD Internal Project · 2026</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Pages</div>
+      <a href="index.html">Home</a>
+      <a href="pages/dashboard.html">Dashboard</a>
+      <a href="pages/about.html">About</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Sections</div>
+      <a href="#problem">Problem</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#features">Features</a>
+      <a href="#tech">Tech Stack</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Data Sources</div>
+      <a href="#">IPCC AR6</a>
+      <a href="#">GHG Protocol</a>
+      <a href="#">CEA India 2023</a>
+      <a href="#">Poore & Nemecek</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EcoTrace — WAD Project</span>
+    <span>Built with 💚 for a greener planet</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>
